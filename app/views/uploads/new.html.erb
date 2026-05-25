@@ -1,0 +1,67 @@
+<h1>Upload Notes</h1>
+
+<%= form_with model: @upload, local: true do |form| %>
+
+  <% if @upload.errors.any? %>
+    <div style="color: red;">
+      <h3>
+        <%= pluralize(@upload.errors.count, "error") %>
+        prevented this upload:
+      </h3>
+
+      <ul>
+        <% @upload.errors.full_messages.each do |message| %>
+          <li><%= message %></li>
+        <% end %>
+      </ul>
+    </div>
+  <% end %>
+
+  <!-- TITLE -->
+  <div>
+    <%= form.label :title %><br>
+
+    <%= form.text_field :title,
+          required: true,
+          maxlength: 100,
+          placeholder: "e.g. Machine Learning Notes",
+          autocomplete: "off" %>
+  </div>
+
+  <br>
+
+  <!-- FOLDER -->
+  <div>
+    <%= form.label :folder %><br>
+
+    <%= form.text_field :folder,
+          required: true,
+          maxlength: 50,
+          placeholder: "e.g. AI / School / Math",
+          autocomplete: "off" %>
+  </div>
+
+  <br>
+
+  <!-- PDF -->
+  <div>
+    <%= form.label :pdf, "PDF File" %><br>
+
+    <%= form.file_field :pdf,
+          required: true,
+          accept: "application/pdf,.pdf" %>
+  </div>
+
+  <small style="color: gray;">
+    Only PDF files up to 20MB
+  </small>
+
+  <br><br>
+
+  <!-- SUBMIT -->
+  <div>
+    <%= form.submit "Generate Notes",
+          style: "padding: 10px 20px;" %>
+  </div>
+
+<% end %>
